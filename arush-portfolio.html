@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arush Dixit | Portfolio</title>
+    <meta name="description" content="Portfolio of Arush Dixit - Full Stack Developer and Data Scientist">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9', // Sky 500
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            bg: '#0f172a', // Slate 900
+                            card: '#1e293b', // Slate 800
+                            border: '#334155' // Slate 700
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Typing Animation Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Blob Animation Background */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -20px) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-slate-300 font-sans selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="blob bg-primary-600 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-purple-600 w-80 h-80 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-dark-bg/80 backdrop-blur-md border-b border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="#" class="text-2xl font-bold text-white font-mono tracking-tighter">
+                    <span class="text-primary-500">&lt;</span>Arush<span class="text-primary-500">/&gt;</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="hover:text-primary-400 transition-colors text-sm font-medium">About</a>
+                    <a href="#skills" class="hover:text-primary-400 transition-colors text-sm font-medium">Skills</a>
+                    <a href="#experience" class="hover:text-primary-400 transition-colors text-sm font-medium">Experience</a>
+                    <a href="#projects" class="hover:text-primary-400 transition-colors text-sm font-medium">Projects</a>
+                    <a href="#education" class="hover:text-primary-400 transition-colors text-sm font-medium">Education</a>
+                    <a href="#contact" class="hover:text-primary-400 transition-colors text-sm font-medium">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-card border-b border-dark-border">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">Skills</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">Experience</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">Projects</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">Education</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-dark-border hover:text-white">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="min-h-screen flex items-center justify-center pt-16 px-4 relative">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 order-2 md:order-1">
+                <div class="inline-block px-3 py-1 rounded-full bg-primary-500/10 text-primary-400 text-sm font-mono border border-primary-500/20">
+                    Available for Internships
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight">
+                    Hi, I'm <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-purple-500">Arush Dixit</span>
+                </h1>
+                <div class="text-xl md:text-2xl text-slate-400 font-light h-8">
+                    I am a <span id="typing-text" class="text-white font-medium typing-cursor"></span>
+                </div>
+                <p class="text-slate-400 max-w-lg leading-relaxed">
+                    Motivated third-year B.E. Information Technology student at IET DAVV and B.S. Data Science student at IIT Madras. Passionate about building responsive full-stack applications and leveraging AI to solve real-world problems.
+                </p>
+                
+                <div class="flex gap-4 pt-4">
+                    <a href="#contact" class="px-6 py-3 rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-semibold transition-all shadow-lg shadow-primary-500/20 flex items-center gap-2">
+                        Contact Me <i data-lucide="send" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://github.com/Arushdixit" target="_blank" class="px-6 py-3 rounded-lg border border-dark-border hover:bg-dark-border text-white font-medium transition-all flex items-center gap-2">
+                        <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                    </a>
+                </div>
+
+                <div class="flex gap-6 pt-6 text-slate-500">
+                    <a href="https://linkedin.com/in/Arushdixit" target="_blank" class="hover:text-primary-400 transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="mailto:arushd2468@gmail.com" class="hover:text-primary-400 transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="hover:text-primary-400 transition-colors" title="+91 9302859264">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Abstract Profile Graphic -->
+            <div class="order-1 md:order-2 flex justify-center relative">
+                <div class="relative w-64 h-64 md:w-80 md:h-80">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary-500 to-purple-500 rounded-full opacity-20 blur-2xl animate-pulse"></div>
+                    <div class="relative w-full h-full rounded-2xl bg-dark-card border border-dark-border overflow-hidden flex items-center justify-center group hover:scale-105 transition-transform duration-500">
+                        <!-- Placeholder for Profile Image or Code Snippet -->
+                        <div class="text-center p-6">
+                            <i data-lucide="code-2" class="w-16 h-16 text-primary-500 mx-auto mb-4"></i>
+                            <div class="font-mono text-sm text-slate-400">
+                                <span class="text-purple-400">const</span> dev = {<br>
+                                &nbsp;&nbsp;name: <span class="text-green-400">'Arush'</span>,<br>
+                                &nbsp;&nbsp;role: <span class="text-green-400">'Full Stack'</span>,<br>
+                                &nbsp;&nbsp;skills: [<span class="text-green-400">'React'</span>, <span class="text-green-400">'AI'</span>]<br>
+                                };
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Technical <span class="text-primary-500">Skills</span></h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="p-6 rounded-xl bg-dark-card border border-dark-border hover:border-primary-500/50 transition-colors group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 rounded-lg bg-primary-500/10 text-primary-400 group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Frontend Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">HTML/CSS</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">JavaScript</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">React.js</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Vue.js</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Tailwind</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="p-6 rounded-xl bg-dark-card border border-dark-border hover:border-primary-500/50 transition-colors group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 rounded-lg bg-purple-500/10 text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-colors">
+                            <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">AI & Machine Learning</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">LLMs (GPT, Claude)</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">RAG</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">NLP</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Python</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Deep Learning</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="p-6 rounded-xl bg-dark-card border border-dark-border hover:border-primary-500/50 transition-colors group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 rounded-lg bg-green-500/10 text-green-400 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Data & Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">SQL</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">MongoDB</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">FastAPI</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Docker</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">AWS</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 4 -->
+                 <div class="p-6 rounded-xl bg-dark-card border border-dark-border hover:border-primary-500/50 transition-colors group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="p-3 rounded-lg bg-orange-500/10 text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-colors">
+                            <i data-lucide="bot" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Scraping & Automation</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Selenium</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">BeautifulSoup</span>
+                        <span class="px-3 py-1 rounded-full bg-dark-bg text-sm border border-dark-border">Undetected-Chromedriver</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Work <span class="text-primary-500">Experience</span></h2>
+            </div>
+
+            <div class="relative border-l border-dark-border ml-4 md:ml-8 space-y-12">
+                <!-- Experience Item -->
+                <div class="relative pl-8 md:pl-12 group">
+                    <!-- Dot -->
+                    <div class="absolute -left-[5px] top-2 w-3 h-3 rounded-full bg-primary-500 ring-4 ring-dark-bg group-hover:ring-primary-500/20 transition-all"></div>
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-white group-hover:text-primary-400 transition-colors">Full Stack Developer Intern</h3>
+                        <span class="text-sm text-slate-400 font-mono bg-dark-card px-3 py-1 rounded border border-dark-border">July 2025 - Present</span>
+                    </div>
+                    <h4 class="text-lg text-primary-500 font-medium mb-4">Royal IT Services, Indore</h4>
+                    
+                    <ul class="space-y-3 text-slate-400 list-disc ml-4">
+                        <li>Contributed to backend architecture by writing clean, scalable code and optimizing database operations.</li>
+                        <li>Developed and maintained full-stack web applications using React, Node.js, Express.js, and MongoDB.</li>
+                        <li>Built an LLM-powered RAG agent that extracts accurate answers from user-uploaded documents using semantic search.</li>
+                        <li>Participated in client discussions to plan project structures and deliver tailored solutions.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-dark-card/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Featured <span class="text-primary-500">Projects</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-dark-card rounded-xl overflow-hidden border border-dark-border hover:border-primary-500/50 transition-all hover:-translate-y-2 shadow-lg hover:shadow-primary-500/10">
+                    <div class="h-48 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center relative group">
+                        <i data-lucide="message-square-code" class="w-16 h-16 text-slate-500 group-hover:text-primary-500 transition-colors"></i>
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-4 py-2 bg-white text-black font-bold rounded-full text-sm">View Code</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Terminus-AI Chat Terminal</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Developed an AI chatbot integrating Ollama DeepSeek for real-time responses. MERN stack application with secured RESTful APIs and automated report generation for recruitment analytics.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-primary-500/10 text-primary-400 rounded">MERN</span>
+                            <span class="text-xs px-2 py-1 bg-primary-500/10 text-primary-400 rounded">Ollama</span>
+                            <span class="text-xs px-2 py-1 bg-primary-500/10 text-primary-400 rounded">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-dark-card rounded-xl overflow-hidden border border-dark-border hover:border-purple-500/50 transition-all hover:-translate-y-2 shadow-lg hover:shadow-purple-500/10">
+                    <div class="h-48 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center relative group">
+                        <i data-lucide="search-code" class="w-16 h-16 text-slate-500 group-hover:text-purple-500 transition-colors"></i>
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-4 py-2 bg-white text-black font-bold rounded-full text-sm">View Code</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">LLM RAG Agent (IIT Madras)</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Implemented semantic search over academic datasets using vector embeddings. Enabled real-time querying of documents with millions of tokens using FAISS and OpenAI.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 rounded">Python</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 rounded">FAISS</span>
+                            <span class="text-xs px-2 py-1 bg-purple-500/10 text-purple-400 rounded">RAG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-dark-card rounded-xl overflow-hidden border border-dark-border hover:border-green-500/50 transition-all hover:-translate-y-2 shadow-lg hover:shadow-green-500/10">
+                    <div class="h-48 bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center relative group">
+                        <i data-lucide="music" class="w-16 h-16 text-slate-500 group-hover:text-green-500 transition-colors"></i>
+                        <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-4 py-2 bg-white text-black font-bold rounded-full text-sm">View Code</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Spotify Clone</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            A fully functional Spotify clone with real-time music playback and playlist management. Achieved superior cross-device responsiveness using advanced media queries.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-green-500/10 text-green-400 rounded">HTML/CSS</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/10 text-green-400 rounded">JavaScript</span>
+                            <span class="text-xs px-2 py-1 bg-green-500/10 text-green-400 rounded">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Education -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="text-primary-500"></i> Education
+                    </h2>
+                    <div class="space-y-8">
+                        <!-- Edu Item 1 -->
+                        <div class="bg-dark-card p-6 rounded-xl border border-dark-border">
+                            <h3 class="text-lg font-bold text-white">B.Tech in Information Technology</h3>
+                            <p class="text-primary-400 text-sm mb-1">Institute of Engineering & Technology, DAVV</p>
+                            <div class="flex justify-between text-xs text-slate-500 mb-2">
+                                <span>2023 - 2027</span>
+                                <span>GPA: 8.5</span>
+                            </div>
+                            <p class="text-xs text-slate-400">JEE Mains 2023: 97.6 Percentile</p>
+                        </div>
+                        <!-- Edu Item 2 -->
+                        <div class="bg-dark-card p-6 rounded-xl border border-dark-border">
+                            <h3 class="text-lg font-bold text-white">B.S. in Data Science</h3>
+                            <p class="text-primary-400 text-sm mb-1">Indian Institute of Technology, Madras</p>
+                            <div class="flex justify-between text-xs text-slate-500">
+                                <span>2023 - Present</span>
+                                <span>GPA: 8.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                        <i data-lucide="award" class="text-purple-500"></i> Certifications
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-dark-card transition-colors border border-transparent hover:border-dark-border">
+                            <div class="mt-1 text-purple-500"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-white font-medium">Oracle: Database for Developers</h4>
+                                <p class="text-sm text-slate-500">Oracle</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-dark-card transition-colors border border-transparent hover:border-dark-border">
+                            <div class="mt-1 text-purple-500"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-white font-medium">Full Stack Development</h4>
+                                <p class="text-sm text-slate-500">Udemy (Jan 2025)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-lg hover:bg-dark-card transition-colors border border-transparent hover:border-dark-border">
+                            <div class="mt-1 text-purple-500"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="text-white font-medium">Foundations in Data Science</h4>
+                                <p class="text-sm text-slate-500">IIT Madras</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark-card/30">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-6">Let's Work <span class="text-primary-500">Together</span></h2>
+            <p class="text-slate-400 mb-12">
+                I'm actively seeking internship opportunities. Whether you have a question or just want to say hi, 
+                I'll try my best to get back to you!
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                 <a href="mailto:arushd2468@gmail.com" class="flex items-center justify-center gap-3 p-4 rounded-xl bg-dark-card border border-dark-border hover:border-primary-500 transition-colors text-white group">
+                    <div class="p-2 rounded-full bg-primary-500/10 text-primary-500 group-hover:bg-primary-500 group-hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-sm font-medium">arushd2468@gmail.com</span>
+                 </a>
+                 <a href="tel:+919302859264" class="flex items-center justify-center gap-3 p-4 rounded-xl bg-dark-card border border-dark-border hover:border-green-500 transition-colors text-white group">
+                    <div class="p-2 rounded-full bg-green-500/10 text-green-500 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-sm font-medium">+91 9302859264</span>
+                 </a>
+            </div>
+
+            <a href="mailto:arushd2468@gmail.com" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-gradient-to-r from-primary-600 to-primary-500 text-white font-bold text-lg hover:shadow-lg hover:shadow-primary-500/30 transition-all transform hover:scale-105">
+                Say Hello 👋
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-dark-border bg-dark-bg text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-slate-500 text-sm">
+                &copy; 2025 Arush Dixit. Built with HTML, Tailwind & Coffee.
+            </p>
+            <div class="flex justify-center gap-6 mt-4">
+                 <a href="https://github.com/Arushdixit" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                 <a href="https://linkedin.com/in/Arushdixit" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Typing Effect
+        const roles = ["Full Stack Developer", "Data Scientist", "AI Enthusiast", "Problem Solver"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+        const typeSpeed = 100;
+        const backSpeed = 50;
+        const pauseTime = 2000;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let delta = isDeleting ? backSpeed : typeSpeed;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                delta = pauseTime;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+
+            setTimeout(type, delta);
+        }
+
+        // Start typing effect when DOM loads
+        document.addEventListener('DOMContentLoaded', type);
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.add('hidden'); // Close mobile menu on click
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
